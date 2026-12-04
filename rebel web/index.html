@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Empire Seige</title>
+<meta name="description" content="Empire Seige is a lifestyle brand and culture movement. Find your House, wear the stubbornness.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Jost:wght@400;600;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap" id="wrap">
+
+  <header class="top">
+    <a class="brand" href="#home"><b>Empire Seige</b> <span class="dim">/ <span id="colname"></span></span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#store" data-v="s2">Store</a>
+      <a href="#story" data-v="story">Our Story</a>
+      <a href="#events" data-v="events">Experience</a>
+      <a href="#track" data-v="track">Track order</a>
+    </nav>
+    <span class="tools">
+      <span class="badge-rank" id="badge"></span>
+      <button type="button" class="tbtn" id="curbtn" aria-label="Switch currency">GH₵</button>
+      <button type="button" class="tbtn only-small" id="siegebtn" hidden>Siege Board</button>
+      <button type="button" class="tbtn" id="cartbtn">Bag <b id="cartcount">0</b></button>
+    </span>
+  </header>
+
+  <!-- home: hold to enter -->
+  <section class="stage hero" id="s0">
+    <div class="herotop">
+      <div class="emblem" id="emblem" aria-hidden="true"><svg viewBox="-3.4 -3.4 6.8 6.8"><path class="tre" id="emb" fill="none" stroke="#fb3636" stroke-width=".78" stroke-linejoin="round"/></svg></div>
+      <div class="motto">Freedom <img class="motto-logo" id="mottologo" src="images/logo.png" alt="Empire Seige logo"> Culture.</div>
+    </div>
+    <h1><span>Hold the stubbornness.</span><span>Wear the stubbornness.</span></h1>
+    <p class="lede" id="intro"></p>
+    <div class="row"><button type="button" class="hold" id="hold" aria-describedby="hint"><span class="fill" id="fill"></span><span class="lbl" id="hlbl">Hold to enlist</span></button></div>
+    <p class="hint" id="hint" role="status">Stubborn people hold on. Press and hold the button.</p>
+    <div class="row"><a class="btn ghost sm" href="#story">Our Story</a><a class="btn ghost sm" href="#events">The Empire Experience</a></div>
+    <p class="note" id="earlynote"></p>
+  </section>
+
+  <!-- our story -->
+  <section class="stage" id="story" hidden>
+    <div class="kicker">Our Story</div>
+    <div class="cine">
+      <div class="cine-emblem" aria-hidden="true"><svg viewBox="-3.4 -3.4 6.8 6.8"><path class="tre draw" fill="none" stroke="#fb3636" stroke-width=".78" stroke-linejoin="round"/></svg></div>
+      <div class="morph" id="morph" aria-live="polite">EMPIRE WRLD</div>
+      <div class="morph-sub" id="morphsub">Where it began</div>
+    </div>
+    <div class="story-copy" id="storycopy"></div>
+    <div class="row"><button type="button" class="btn ghost sm" id="replay">Replay the story</button><a class="btn primary sm" href="#store">Enter the store</a></div>
+  </section>
+
+  <!-- store -->
+  <section class="stage" id="s2" hidden>
+    <div class="intro2">
+      <div class="kicker" id="chkick"></div>
+      <h2 id="colhead"></h2>
+      <p class="about" id="about"></p>
+    </div>
+
+    <div class="armoury">
+      <div class="shop"><div class="grid" id="grid"></div></div>
+
+      <aside class="side" id="side" aria-label="Your House, Siege Board and points">
+        <div class="side-head"><b>Siege Board</b><button type="button" class="x" id="siegeclose" aria-label="Close Siege Board">×</button></div>
+        <div class="housecard">
+          <div id="housetop"></div>
+          <div class="coderow" id="coderow">
+            <span class="kicker" id="codelab"></span>
+            <div class="code" id="mycode"></div>
+            <div class="row"><button type="button" class="btn sm" id="copycode">Copy my code</button></div>
+            <p class="toast" id="sharetoast" role="status"></p>
+          </div>
+        </div>
+        <div class="sideinfo">
+          <div class="kicker" style="margin-bottom:10px">The Siege Board</div>
+          <div class="board" id="board"></div>
+        </div>
+        <div class="ladder" id="ladder"></div>
+        <details class="crew">
+          <summary>Pair up with a friend</summary>
+          <p class="note" id="crewnote"></p>
+          <div class="friend">
+            <input id="ffriend" aria-label="Your friend's code" placeholder="e.g. RBL-002" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <select id="fhouse" aria-label="Your friend's House"><option value="">Friend's House</option></select>
+            <button type="button" class="btn sm" id="checkfriend">Check our pairing</button>
+          </div>
+          <p class="err" id="ferrcode" role="alert"></p>
+          <div class="combo" id="combo" role="status"></div>
+        </details>
+        <p class="note" id="storeline"></p>
+      </aside>
+    </div>
+
+    <div class="nights">
+      <div class="kicker">Empire Seige is also a night out</div>
+      <h3>The Empire Experience</h3>
+      <p class="lede">Parties, pop-ups and collabs, with artists and creatives. Open any night to see its photos.</p>
+      <div class="chips" id="nightchips"></div>
+    </div>
+  </section>
+
+  <!-- the empire experience: archive -->
+  <section class="stage" id="events" hidden>
+    <div class="kicker">The Empire Experience</div>
+    <h2>Nights we have thrown and built</h2>
+    <p class="lede">Each night has its own page and its own photos.</p>
+    <div class="evgrid" id="evgrid"></div>
+  </section>
+  <section class="stage" id="event" hidden>
+    <div class="row"><a class="btn ghost sm" href="#events">All nights</a></div>
+    <div id="eventbody" class="stage"></div>
+  </section>
+
+  <!-- track orders -->
+  <section class="stage" id="track" hidden>
+    <div class="kicker">Orders</div>
+    <h2>Track your order</h2>
+    <form class="trackform" id="trackform" novalidate>
+      <div class="field"><label for="trackref">Order reference</label><input id="trackref" placeholder="ES-ABC123" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12"></div>
+      <button class="btn primary" type="submit">Track</button>
+    </form>
+    <p class="err" id="trackerr" role="alert"></p>
+    <div id="trackone"></div>
+    <h3 style="margin-top:8px">Your orders</h3>
+    <div id="orderlist" class="orderlist"></div>
+  </section>
+
+  <!-- checkout -->
+  <section class="stage" id="s3" hidden>
+    <div class="kicker">Checkout</div>
+    <h2>Your bag</h2>
+    <div class="lines" id="lines"></div>
+    <div class="sumbox" id="sumbox"></div>
+    <p class="note" id="reservenote"></p>
+    <form class="form" id="form" novalidate>
+      <div class="kicker">Delivery</div>
+      <div class="two">
+        <div class="field"><label for="cw">WhatsApp number <em>required</em></label><input id="cw" inputmode="tel" autocomplete="tel" placeholder="+233 …"></div>
+        <div class="field"><label for="cco">Country <em>required</em></label><input id="cco" autocomplete="country-name" value="Ghana"></div>
+      </div>
+      <div class="field"><label for="ca">Address <em>required</em></label><input id="ca" autocomplete="street-address" placeholder="House number, street, area"></div>
+      <div class="field"><label for="cc">City <em>required</em></label><input id="cc" autocomplete="address-level2" placeholder="Accra"></div>
+      <label class="check" for="fnights"><input type="checkbox" id="fnights"><span>Tell me about the next Empire Seige night first.</span></label>
+      <div class="paybox" id="paybox"></div>
+      <p class="err" id="cerr" role="alert"></p>
+      <div class="row"><button class="btn primary" type="submit" id="submitbtn">Place order</button><button class="btn ghost" type="button" id="b3">Back to the store</button></div>
+    </form>
+  </section>
+
+  <!-- confirmation -->
+  <section class="stage" id="s4" hidden>
+    <div class="kicker">You are in</div>
+    <h2 id="tagh"></h2>
+    <div class="refbox"><span class="kicker">Order reference</span><div class="refcode" id="oref"></div><p class="note" id="ostatus"></p></div>
+    <div class="tagwrap">
+      <div class="chain" aria-hidden="true"></div>
+      <div class="dog" id="dog">
+        <div class="ln" id="dBrand"></div>
+        <div class="nm" id="dName"></div>
+        <div class="ln" id="dHandle"></div>
+        <div class="ln" id="dHouse"></div>
+        <div class="ln" id="dCode"></div>
+        <div class="ln" id="dDuo"></div>
+        <div class="ln" id="dPts"></div>
+        <svg class="ico" viewBox="-3.4 -3.4 6.8 6.8" aria-hidden="true"><path class="tre" fill="none" stroke="#3a3a3e" stroke-width=".78" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <p class="lede" id="sendlede">Your order is not placed until you send it. Send the message below to confirm, and we reply with payment details. Screenshot your tag, post it, and tag @empireseige.</p>
+    <textarea class="out" id="out" readonly aria-label="Your order text"></textarea>
+    <div class="row">
+      <a class="btn primary" id="wa" href="#" target="_blank" rel="noopener" hidden>Send on WhatsApp</a>
+      <button class="btn primary" id="copy">Copy my order</button>
+      <a class="btn ghost" href="#track">Track this order</a>
+      <a class="btn ghost" href="#store">Back to the store</a>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+  </section>
+
+  <!-- preview-only admin -->
+  <section class="stage" id="admin" hidden>
+    <div class="kicker">Preview admin</div>
+    <h2>Order controls</h2>
+    <p class="note warn">Preview only. This changes orders stored in this browser, so you can test tracking and points. When the server is live, this moves to a protected admin page.</p>
+    <div id="adminlist" class="orderlist"></div>
+    <div class="row"><button type="button" class="btn ghost sm" id="adminreset">Clear all test data</button></div>
+  </section>
+</div>
+
+<!-- overlays -->
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="cart" id="cart" hidden aria-label="Your bag">
+  <div class="cart-head"><h3>Your bag</h3><button type="button" class="x" id="cartclose" aria-label="Close bag">×</button></div>
+  <div class="cart-body" id="cartbody"></div>
+  <div class="cart-foot" id="cartfoot"></div>
+</aside>
+
+<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gtitle">
+  <div class="gbox">
+    <div class="kicker" id="gkick">Step 1 of 3 · Enlist</div>
+    <div id="g1" class="gstep">
+      <h2 id="gtitle">Who is joining?</h2>
+      <p class="note">Your name and email come first. Then a 3 question quiz finds your House.</p>
+      <form id="gform" class="gform" novalidate>
+        <div class="field"><label for="gn">Name <em>required</em></label><input id="gn" autocomplete="name" placeholder="Your name"></div>
+        <div class="field"><label for="ge">Email <em>required</em></label><input id="ge" type="email" autocomplete="email" placeholder="you@email.com"></div>
+        <div class="field"><label for="gh">TikTok or X handle</label><input id="gh" autocomplete="off" placeholder="@yourhandle (optional)"></div>
+        <p class="err" id="gerr" role="alert"></p>
+        <button class="btn primary" type="submit">Find my House</button>
+      </form>
+    </div>
+    <div id="g2" class="gstep" hidden>
+      <div class="dots" id="gdots" aria-hidden="true"></div>
+      <div class="q" id="gquiz"></div>
+      <div class="lean" id="glean" role="status"></div>
+      <div class="row"><button type="button" class="btn ghost sm" id="gback">Back</button></div>
+    </div>
+    <div id="g3" class="gstep" hidden>
+      <div class="housebox"><div id="rglyph"></div><div class="rank" id="rank"></div></div>
+      <div class="row"><span class="pill hot" id="rstrength"></span></div>
+      <p class="lede" id="rankline"></p>
+      <div class="door"><span class="kicker">Your House unlocks</span><b id="rreward"></b></div>
+      <p class="note" id="gcode"></p>
+      <button class="btn primary" type="button" id="genter">Enter the store</button>
+    </div>
+  </div>
+</div>
+
+<div class="decode" id="decode" hidden role="dialog" aria-modal="true" aria-label="Downloading your stubbornness">
+  <div class="dterm">
+    <div class="kicker">Downloading your stubbornness</div>
+    <div class="dbar" aria-hidden="true"><i id="dbar"></i></div>
+    <div class="dlines" id="dlines" aria-live="polite"></div>
+    <div class="row"><button type="button" class="btn primary sm" id="dgo" hidden>Continue</button><button type="button" class="btn ghost sm" id="dskip">Skip</button></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" class="lb-btn lb-close" id="lbclose" aria-label="Close photo">×</button>
+  <button type="button" class="lb-btn lb-prev" id="lbprev" aria-label="Previous photo">‹</button>
+  <img id="lbimg" alt="">
+  <button type="button" class="lb-btn lb-next" id="lbnext" aria-label="Next photo">›</button>
+  <div class="lb-cap" id="lbcap"></div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+/* Friendly self-check: shows a red banner if the CSS or JS file cannot be found (usually a folder mix-up). */
+window.addEventListener("load", function () {
+  var problems = [];
+  if (!window.EMPIRE_JS_OK) problems.push("js/app.js was not found. Put app.js inside a folder named js, next to index.html.");
+  if (getComputedStyle(document.body).backgroundColor !== "rgb(30, 26, 27)") problems.push("css/style.css was not found. Put style.css inside a folder named css, next to index.html.");
+  if (!problems.length) return;
+  var d = document.createElement("div");
+  d.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:99999;background:#fb3636;color:#fff;font:600 15px/1.4 system-ui,sans-serif;padding:12px 16px";
+  d.textContent = "Setup problem: " + problems.join(" ");
+  document.body.prepend(d);
+});
+</script>
+</body>
+</html>
