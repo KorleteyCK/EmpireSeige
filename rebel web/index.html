@@ -69,32 +69,52 @@
 
       <aside class="side" id="side" aria-label="Your House, Siege Board and points">
         <div class="side-head"><b>Siege Board</b><button type="button" class="x" id="siegeclose" aria-label="Close Siege Board">×</button></div>
-        <div class="housecard">
-          <div id="housetop"></div>
-          <div class="coderow" id="coderow">
-            <span class="kicker" id="codelab"></span>
-            <div class="code" id="mycode"></div>
-            <div class="row"><button type="button" class="btn sm" id="copycode">Copy my code</button></div>
-            <p class="toast" id="sharetoast" role="status"></p>
+        <p class="note side-intro">Everything about your House and your points, in one place.</p>
+
+        <section class="sec" aria-labelledby="h-house">
+          <h3 class="sec-h" id="h-house">Your House</h3>
+          <p class="sec-sub">The team the quiz sorted you into.</p>
+          <div class="housecard">
+            <div id="housetop"></div>
+            <p class="note" id="housewhat"></p>
+            <div class="coderow" id="coderow">
+              <span class="kicker" id="codelab"></span>
+              <div class="code" id="mycode"></div>
+              <p class="note">Share this code with a friend so you can pair up.</p>
+              <div class="row"><button type="button" class="btn sm" id="copycode">Copy my code</button></div>
+              <p class="toast" id="sharetoast" role="status"></p>
+            </div>
           </div>
-        </div>
-        <div class="sideinfo">
-          <div class="kicker" style="margin-bottom:10px">The Siege Board</div>
+          <details class="crew">
+            <summary>Pair up with a friend</summary>
+            <p class="note" id="crewnote"></p>
+            <div class="friend">
+              <label class="lab" for="ffriend">Friend's code</label>
+              <input id="ffriend" aria-label="Your friend's code" placeholder="e.g. RBL-002" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">
+              <label class="lab" for="fhouse">Friend's House</label>
+              <select id="fhouse" aria-label="Your friend's House"><option value="">Choose their House</option></select>
+              <button type="button" class="btn sm" id="checkfriend">Check our pairing</button>
+            </div>
+            <p class="err" id="ferrcode" role="alert"></p>
+            <div class="combo" id="combo" role="status"></div>
+          </details>
+        </section>
+
+        <section class="sec" aria-labelledby="h-houses">
+          <h3 class="sec-h" id="h-houses">The Houses</h3>
+          <p class="sec-sub" id="racesub"></p>
           <div class="board" id="board"></div>
-        </div>
-        <div class="ladder" id="ladder"></div>
-        <details class="crew">
-          <summary>Pair up with a friend</summary>
-          <p class="note" id="crewnote"></p>
-          <div class="friend">
-            <input id="ffriend" aria-label="Your friend's code" placeholder="e.g. RBL-002" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">
-            <select id="fhouse" aria-label="Your friend's House"><option value="">Friend's House</option></select>
-            <button type="button" class="btn sm" id="checkfriend">Check our pairing</button>
+        </section>
+
+        <section class="sec" aria-labelledby="h-pts">
+          <h3 class="sec-h" id="h-pts">My Points</h3>
+          <div class="howbox">
+            <span class="how-label">How to get points</span>
+            <ol class="how" id="how"></ol>
           </div>
-          <p class="err" id="ferrcode" role="alert"></p>
-          <div class="combo" id="combo" role="status"></div>
-        </details>
-        <p class="note" id="storeline"></p>
+          <div class="ladder" id="ladder"></div>
+          <p class="note" id="storeline"></p>
+        </section>
       </aside>
     </div>
 
