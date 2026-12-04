@@ -399,3 +399,26 @@ body.locked { overflow: hidden; }
 .howbox { background: #2f1c1d; border-left: 4px solid var(--red); padding: 12px 14px; display: grid; gap: 12px; justify-items: start; }
 .how-label { background: var(--red); color: #fff; font-family: var(--f-mono); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: 4px 9px; }
 .howbox .how { width: 100%; }
+
+/* ================= Snake logo (replaces the drawn trefoil) ================= */
+/* Home: the logo spins and grows while you hold, and follows the pointer (same motion as before) */
+.emblem { width: 112px; height: 102px; }
+.emblem img { width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; }
+
+/* Our Story: the logo is revealed by a sweep that travels around it, like it is being drawn */
+.cine-emblem { width: 150px; height: auto; }
+.cine-emblem img { width: 100%; height: auto; display: block; user-select: none; -webkit-user-drag: none; }
+@property --p { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+.cine-emblem img.go {
+  -webkit-mask-image: conic-gradient(#000 var(--p), transparent var(--p));
+  mask-image: conic-gradient(#000 var(--p), transparent var(--p));
+  animation: snakein 2.6s ease-out both;
+}
+@keyframes snakein { from { --p: 0%; transform: rotate(-12deg) scale(.94); } to { --p: 100%; transform: none; } }
+
+/* Dog tag: the same logo, tinted dark steel like the other tag text */
+.dog .ico { display: block; width: 62px; height: 56px; align-self: flex-end; background: #3a3a3e;
+  -webkit-mask: url(../images/logo.png) center / contain no-repeat; mask: url(../images/logo.png) center / contain no-repeat; }
+.emblem { margin: 12px 18px 12px 14px; }
+.emblem { width: 100px; height: 91px; margin: 10px 12px 10px 14px; }
+.motto { font-size: clamp(1.05rem, 4.8vw, 1.3rem); }
