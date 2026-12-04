@@ -1039,7 +1039,7 @@ function playStory() {
   var run = ++storyRun, m = $("morph"), box = $("storycopy"); box.innerHTML = "";
   m.textContent = STORY.from; $("morphsub").textContent = "Where it began"; $("morphsub").classList.remove("in");
   var paras = STORY.paras.map(function (txt, i) { var p = document.createElement("p"); p.textContent = txt; if (i === STORY.paras.length - 1) p.className = "last"; if (!REDUCED) p.classList.add("armed"); box.appendChild(p); return p; });
-  var em = document.querySelector(".cine-emblem path"); if (em) { em.classList.remove("go"); void em.getBoundingClientRect(); em.classList.add("go"); }
+  var em = document.querySelector(".cine-emblem img"); if (em) { em.classList.remove("go"); void em.getBoundingClientRect(); em.classList.add("go"); }
   function reveal(i) { if (run !== storyRun || i >= paras.length) return; paras[i].classList.add("in"); setTimeout(function () { reveal(i + 1); }, REDUCED ? 0 : 1300); }
   setTimeout(function () {
     if (run !== storyRun) return;
