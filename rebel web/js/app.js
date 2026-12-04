@@ -80,9 +80,11 @@ var EVENTS = [
      soon: true                            OPTIONAL. Shows "Coming soon" with no buy button
    PLACEHOLDER prices are marked below. Replace them with your real prices. ===== */
 var STYLES = [
-  { id: "night", name: "Night Siege", bg: "#1e1a1b", edge: "#4a4243", ink: "#fb3636", stitch: "#f5f3ef", images: ["images/products/bandana-night.jpg", "images/products/bandana-night-2.jpg"] },
-  { id: "red",   name: "Empire Red",  bg: "#fb3636", edge: "#fb3636", ink: "#1e1a1b", stitch: "#f5f3ef", images: ["images/products/bandana-red.jpg", "images/products/bandana-red-2.jpg"] },
-  { id: "bone",  name: "Bone Banner", bg: "#f5f3ef", edge: "#f5f3ef", ink: "#1e1a1b", stitch: "#fb3636", images: ["images/products/bandana-bone.jpg", "images/products/bandana-bone-2.jpg"] }
+  /* No "images" here, so every style shows the bandana's own photos (set on the product below).
+     To give one colour its own photos later, add:  images: ["rblimages/my-photo.jpeg", ...]  to that style. */
+  { id: "night", name: "Night Siege", bg: "#1e1a1b", edge: "#4a4243", ink: "#fb3636", stitch: "#f5f3ef" },
+  { id: "red",   name: "Empire Red",  bg: "#fb3636", edge: "#fb3636", ink: "#1e1a1b", stitch: "#f5f3ef" },
+  { id: "bone",  name: "Bone Banner", bg: "#f5f3ef", edge: "#f5f3ef", ink: "#1e1a1b", stitch: "#fb3636" }
 ];
 function sizesAt(price) { return ["S", "M", "L", "XL"].map(function (s) { return { id: s, name: s, price: price }; }); }
 var COLLECTIONS = {
@@ -168,8 +170,10 @@ var ART = {
 };
 var FAILED = {};   // image paths that could not load, so we do not keep retrying them
 function imagesFor(p, st) {
-  var list = (st && st.images) || (st && st.image ? [st.image] : null) || p.images || (p.image ? [p.image] : []);
-  return list.filter(function (src) { return !FAILED[src]; });
+  function ok(list) { return (list || []).filter(function (src) { return !FAILED[src]; }); }
+  var own = ok((st && st.images) || (st && st.image ? [st.image] : null));
+  if (own.length) return own;                       /* this colour has its own working photos */
+  return ok(p.images || (p.image ? [p.image] : [])); /* otherwise use the product's photos */
 }
 
 /* ---- state ---- */
@@ -211,8 +215,20 @@ $("earlynote").textContent = C.earlyNote;
 $("about").textContent = C.about;
 $("codelab").textContent = "Your " + C.codeName;
 $("tagh").textContent = "Your " + C.tagName;
-$("storeline").textContent = "Every piece you buy or reserve earns points for you and for your House. Reach " + GOAL + " House points and everyone in it unlocks the House reward.";
-$("crewnote").textContent = "Got a friend's " + C.codeName.toLowerCase() + "? Enter it with their House to see what you are together. " + PAIR_PERK;
+$("storeline").textContent = "Points show as pending until your payment is confirmed. Then they are added to you and your House.";
+$("racesub").textContent = "Each House has its own reward. When a House reaches " + GOAL + " points, everyone in it unlocks it.";
+$("crewnote").textContent = "Got a friend's " + C.codeName + "? Enter it and choose their House to see what you are together. " + PAIR_PERK;
+(function () {
+  var steps = [
+    ["Buy or reserve a piece", "Buying earns " + POINTS.order + " points per piece. Reserving earns " + POINTS.reserve + "."],
+    ["Your points count twice", "They go to you and to your House, once your payment is confirmed."],
+    ["Unlock rewards", "Your points unlock rewards below. Your House's total unlocks the House reward at " + GOAL + "."]
+  ];
+  steps.forEach(function (r) {
+    var li = document.createElement("li"), d = document.createElement("div"), b = document.createElement("b"), s = document.createElement("span");
+    b.textContent = r[0]; s.textContent = r[1]; d.appendChild(b); d.appendChild(s); li.appendChild(d); $("how").appendChild(li);
+  });
+})();
 Object.keys(HOUSES).forEach(function (k) {
   var o = document.createElement("option"); o.value = k; o.textContent = HOUSES[k].name; $("fhouse").appendChild(o);
 });
@@ -563,6 +579,20 @@ $("grid").addEventListener("scroll", function (e) {
   S.sel[c.dataset.pid].slide = i;
   Array.prototype.forEach.call(c.querySelectorAll(".sl-dots i"), function (d, k) { d.className = k === i ? "on" : ""; });
 }, true);
+
+/* ---- slideshow: cards with 2+ photos advance by themselves every few seconds ---- */
+var SLIDE_MS = 4000;      // time between photos. Change this number to speed up or slow down.
+var lastTouch = {};       // pid -> time of the last tap/swipe, so we leave a card alone while someone is using it
+$("grid").addEventListener("pointerdown", function (e) { var c = e.target.closest(".card"); if (c) lastTouch[c.dataset.pid] = Date.now(); });
+setInterval(function () {
+  if (REDUCED || current !== "s2" || document.hidden) return;
+  Array.prototype.forEach.call($("grid").querySelectorAll(".card"), function (c) {
+    var tr = c.querySelector(".track"); if (!tr || tr.children.length < 2) return;
+    if (Date.now() - (lastTouch[c.dataset.pid] || 0) < 8000) return;
+    var n = tr.children.length, cur = Math.round(tr.scrollLeft / (tr.clientWidth || 1));
+    tr.scrollTo({ left: ((cur + 1) % n) * tr.clientWidth, behavior: "smooth" });
+  });
+}, SLIDE_MS);
 $("grid").addEventListener("input", function (e) {
   if (e.target.dataset && e.target.dataset.act === "custom") S.sel[e.target.closest(".card").dataset.pid].custom = e.target.value;
 });
@@ -621,6 +651,7 @@ function renderSide() {
   $("housetop").innerHTML = '<div class="hh">' + glyph(h.glyph, C.accent) + '<div><div class="hn"></div><div class="note hs"></div></div></div>';
   $("housetop").querySelector(".hn").textContent = h.name;
   $("housetop").querySelector(".hs").textContent = "Strength: " + h.strength + " · " + S.profile.name;
+  $("housewhat").textContent = h.line + " Every point you earn also counts for " + h.name + ".";
   $("mycode").textContent = S.myCode;
   if (S.friend && !$("ffriend").value) { $("ffriend").value = S.friend.code; $("fhouse").value = S.friend.house.id; }
   renderBoard(); renderLadder();
@@ -633,27 +664,32 @@ function renderBoard() {
     var h = HOUSES[k], isMine = S.house.id === k, total = SCORE[k] + (isMine ? S.account.houseConfirmed + mine : 0);
     var pct = Math.min(100, Math.round(total / GOAL * 100));
     var d = document.createElement("div"); d.className = "house" + (isMine ? " mine" : "");
-    d.innerHTML = '<div class="hh">' + glyph(h.glyph, C.accent) + "<b></b>" + (isMine ? '<span class="pill hot">Your House</span>' : "") + "</div><p></p>" +
+    d.innerHTML = '<div class="hh">' + glyph(h.glyph, C.accent) + "<b></b>" + (isMine ? '<span class="pill hot">Your House</span>' : "") + (total >= GOAL ? '<span class="pill hot">Reward unlocked</span>' : "") + '</div><p class="hl"></p>' +
+      '<p class="unlock"><em>House reward</em><span></span></p>' +
       '<div class="prog" role="img"><i style="width:0"></i></div><div class="pts"><span class="a"></span><span class="b"></span></div>';
     d.querySelector("b").textContent = h.name;
-    d.querySelector("p").textContent = h.line + " Unlocks: " + h.reward;
+    d.querySelector(".hl").textContent = h.line;
+    d.querySelector(".unlock span").textContent = h.reward;
     d.querySelector(".prog").setAttribute("aria-label", h.name + " " + pct + " percent of the way");
-    d.querySelector(".a").textContent = total + " / " + GOAL + " points";
-    d.querySelector(".b").textContent = isMine && mine ? "+" + mine + " from your bag" : "";
+    d.querySelector(".a").textContent = total + " of " + GOAL + " points";
+    d.querySelector(".b").textContent = isMine && mine ? "+" + mine + " in your bag" : "";
     box.appendChild(d);
     var fill = d.querySelector(".prog i"); setTimeout(function () { fill.style.width = pct + "%"; }, 30);
   });
 }
 function renderLadder() {
   var pts = S.account.points, top = REWARDS[REWARDS.length - 1].pts, box = $("ladder"); box.innerHTML = "";
-  var big = document.createElement("div"); big.className = "big"; big.textContent = pts + " points"; box.appendChild(big);
+  var big = document.createElement("div"); big.className = "big"; big.textContent = pts + (pts === 1 ? " point" : " points"); box.appendChild(big);
   var sub = document.createElement("div"); sub.className = "note";
   var pend = S.account.pending + cartPts();
   var next = REWARDS.filter(function (r) { return pts < r.pts; })[0];
-  sub.textContent = (pend ? "+" + pend + " pending until payment is confirmed. " : "") +
-    (next ? (next.pts - pts) + " more points for: " + next.name + ". " : "Every reward is unlocked. ") +
-    "Buy a piece: " + POINTS.order + " points. Reserve one: " + POINTS.reserve + ". Each reward works once.";
+  sub.textContent = next ? (next.pts - pts) + " more points to unlock: " + next.name + "." : "Every reward is unlocked.";
   box.appendChild(sub);
+  if (pend) {
+    var pn = document.createElement("div"); pn.className = "note pend";
+    pn.textContent = "+" + pend + " points on the way, from your bag and from orders waiting for payment confirmation.";
+    box.appendChild(pn);
+  }
   var bar = document.createElement("div"); bar.className = "prog"; bar.setAttribute("role", "img"); bar.setAttribute("aria-label", pts + " of " + top + " points");
   var i = document.createElement("i"); i.style.width = Math.min(100, Math.round(pts / top * 100)) + "%"; bar.appendChild(i); box.appendChild(bar);
   var ul = document.createElement("ul"); ul.className = "perks";
@@ -664,6 +700,7 @@ function renderLadder() {
     li.appendChild(a); li.appendChild(b); ul.appendChild(li);
   });
   box.appendChild(ul);
+  var hint = document.createElement("p"); hint.className = "note"; hint.textContent = "Each reward can be used once. Unlocked rewards show up in your bag: tap Apply there to use one."; box.appendChild(hint);
 }
 
 /* ================= bag ================= */
